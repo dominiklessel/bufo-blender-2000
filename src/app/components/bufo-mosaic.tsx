@@ -144,38 +144,6 @@ export default function BufoMosaic() {
     setResizedImageDataURL(canvas.toDataURL(format));
   };
 
-  useEffect(() => {
-    if (imageDataURL && canvasRef.current && aspectRatio) {
-      // Wait for animation to complete
-      setTimeout(() => {
-        setLoading(true);
-        const img = new Image();
-        img.onload = () => {
-          // Calculate dimensions to maintain aspect ratio
-          let width, height;
-          if (aspectRatio > 1) {
-            width = targetSize;
-            height = targetSize / aspectRatio;
-          } else {
-            height = targetSize;
-            width = targetSize * aspectRatio;
-          }
-
-          // Create a resized version of the input image
-          resizeInputImage(img, width, height);
-
-          createMosaic(img).then(() => {
-            // Use PNG format for transparent images, JPEG for others
-            const format = hasTransparency ? "image/png" : "image/jpeg";
-            setMosaicDataURL(canvasRef.current!.toDataURL(format) || null);
-            setLoading(false);
-          });
-        };
-        img.src = imageDataURL;
-      }, 150); // Match the animation duration
-    }
-  }, [imageDataURL, aspectRatio, hasTransparency]);
-
   const createMosaic = async (img: HTMLImageElement) => {
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext("2d", { alpha: true })!;
@@ -335,6 +303,38 @@ export default function BufoMosaic() {
       emojiImg.src = emoji.sourceUrl;
     });
   };
+
+  useEffect(() => {
+    if (imageDataURL && canvasRef.current && aspectRatio) {
+      // Wait for animation to complete
+      setTimeout(() => {
+        setLoading(true);
+        const img = new Image();
+        img.onload = () => {
+          // Calculate dimensions to maintain aspect ratio
+          let width, height;
+          if (aspectRatio > 1) {
+            width = targetSize;
+            height = targetSize / aspectRatio;
+          } else {
+            height = targetSize;
+            width = targetSize * aspectRatio;
+          }
+
+          // Create a resized version of the input image
+          resizeInputImage(img, width, height);
+
+          createMosaic(img).then(() => {
+            // Use PNG format for transparent images, JPEG for others
+            const format = hasTransparency ? "image/png" : "image/jpeg";
+            setMosaicDataURL(canvasRef.current!.toDataURL(format) || null);
+            setLoading(false);
+          });
+        };
+        img.src = imageDataURL;
+      }, 150); // Match the animation duration
+    }
+  }, [imageDataURL, aspectRatio, hasTransparency]);
 
   const handleSave = () => {
     if (mosaicDataURL) {
