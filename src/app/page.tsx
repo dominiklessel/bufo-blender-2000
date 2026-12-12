@@ -36,7 +36,7 @@ export default function NewLayout() {
       <div className="max-w-md mx-4 md:mx-auto mb-4">
         <p className="text-xs px-6 text-center text-forest-700/80">
           Bufo works its magic right here in your browser! No data leaves your
-          device — it's just you and Bufo, creating masterpieces together.
+          device — it&apos;s just you and Bufo, creating masterpieces together.
         </p>
       </div>
     </div>
